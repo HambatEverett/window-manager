@@ -1,18 +1,33 @@
 smartglasses.modules.overlay.clear()
-local windows = {} -- {{window,x,y,w,h,name,{children}}}
+local windows = {} -- {{window,x,y,w,h,nameobj,idojb,{{child,x,y,h,w,color,type,field},{...}}}}
+local selectedWin = 0
 
 function update()
   for i, v in ipairs(windows) do
+    print(i)
     v[1].x = v[2]
     v[1].y = v[3]
+    v[1].z = i
     v[1].sizeX = v[4]
     v[1].sizeY = v[5]
-    v[7][1].x = (v[2]-(v[4]/2))
-    v[7][1].y = (v[3]-(v[5]/2))
-    v[7][1].z = i2
+
+    v[6].x = (v[2]-(v[4]/2))
+    v[6].y = (v[3]-(v[5]/2))
+    v[6].z = i+1
+    if selectedWin == i then
+      v[7].x = (v[2]+(v[4]/2))-7
+      v[7].y = (v[3]-(v[5]/2))
+      v[7].z = i+1
+      v[7].color = 0x000000
+    else
+      v[7].x = (v[2]+(v[4]/2))
+      print(v[7].fontSize)
+      v[7].y = (v[3]-(v[5]/2))
+      v[7].z = i+1
+      v[7].color = 0xffffff
+    end
   end
   smartglasses.modules.overlay.update()
-  looper()
 end
 
 function newWindow(wx, wy, w, h, name)
@@ -32,25 +47,54 @@ function newWindow(wx, wy, w, h, name)
     color = 0xffffff,
     content = name,
     shadow = true,
-    z = 1
+    fontSize = h/120
   })
   local idObj = smartglasses.modules.overlay.createText({
     gui = true,
     x = (wx+(w/2))-7,
     y = (wy-(h/2)),
-    color = 0xffffff,
+    color = 0xffd700,
     content = tostring(#windows+1),
     shadow = true,
-    z = 1
+    fontSize = h/120
   })
-  table.insert(windows, {origin,wx,wy,w,h,name,{nameObj,}})
-end
-
-function looper()
-  os.startTimer(0.1)
-  local event, id = os.pullEvent("timer")
+  table.insert(windows, {origin,wx,wy,w,h,nameObj,idObj,{}})
   update()
 end
 
-newWindow(140,120,160,110,"my window")
-update()
+function newChild(name, id, rx, ry, w, h, col, objType, field)
+  if objType == "text" then
+    if field == nil then
+      error("Missing text field")
+    end
+    local childObj = smartglasses.modules.overlay.createText({
+      gui = true,
+      x = (windows[id][2]-(windows[id][4]/2)) + rx,
+      y = (windows[id][3]-(windows[id][5]/2)) + ry,
+      color = col,
+      fontSize = w+h,
+      content = field
+    })
+    windows[id][8][name] = {childObj, rx, ry, w, h, col, objType, field}
+    update()
+  elseif objType == "texture" then
+    if field == nil then
+      error("Missing text field")
+    end
+    local childObj = smartglasses.modules.overlay.createTexture({
+      gui = true,
+      x = (windows[id][2]-(windows[id][4]/2)) + rx,
+      y = (windows[id][3]-(windows[id][5]/2)) + ry,
+      sizeX = w,
+      sizeY = h
+    })
+    local imageURL = field
+    local response = assert(http.get(imageURL, nil, true))
+    childObj.load(response.readAll())
+  else
+    error("Invalid object type")
+  end
+end
+
+newWindow(250,120,160,110,"femme soule yam s")
+newChild("femmeSoulImage",1,20,20,0,1,0x000000,"texture","https://imgur.com/a/iIU9zZ9")
