@@ -21,7 +21,6 @@ function update()
       v[7].color = 0x000000
     else
       v[7].x = (v[2]+(v[4]/2))
-      print(v[7].fontSize)
       v[7].y = (v[3]-(v[5]/2))
       v[7].z = i+1
       v[7].color = 0xffffff
@@ -53,7 +52,7 @@ function newWindow(wx, wy, w, h, name)
     gui = true,
     x = (wx+(w/2))-7,
     y = (wy-(h/2)),
-    color = 0xffd700,
+    color = 0xffffff,
     content = tostring(#windows+1),
     shadow = true,
     fontSize = h/120
@@ -73,13 +72,13 @@ function newChild(name, id, rx, ry, w, h, col, objType, field)
       y = (windows[id][3]-(windows[id][5]/2)) + ry,
       color = col,
       fontSize = w+h,
-      content = field
+      content = tostring(field)
     })
     windows[id][8][name] = {childObj, rx, ry, w, h, col, objType, field}
     update()
   elseif objType == "texture" then
     if field == nil then
-      error("Missing text field")
+      error("Missing image field")
     end
     local childObj = smartglasses.modules.overlay.createTexture({
       gui = true,
@@ -88,13 +87,15 @@ function newChild(name, id, rx, ry, w, h, col, objType, field)
       sizeX = w,
       sizeY = h
     })
+    print("boi")
     local imageURL = field
     local response = assert(http.get(imageURL, nil, true))
     childObj.load(response.readAll())
+    update()
   else
     error("Invalid object type")
   end
 end
-
-newWindow(250,120,160,110,"femme soule yam s")
-newChild("femmeSoulImage",1,20,20,0,1,0x000000,"texture","https://imgur.com/a/iIU9zZ9")
+--
+newWindow(80,80,50,75,"Femme soul yams")
+newChild("image",1,7,10,37,57,0x000000,"texture","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsgVZN9Hegf-KScv8hf4caa0ShYQQfiYihJ2rIomaUrAOo1EYgLxidPik&s")
