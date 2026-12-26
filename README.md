@@ -23,7 +23,7 @@ Valid types: `text`, `texture`
 `deleteWindow(window)`: Deletes the specified window. window is the index the window sits in of the `windows` table.
 
 
-`deleteChild(window, child)`: [BROKEN DO NOT USE BROKEN DO NOT USE] Deletes the specified child. Child is the index the child sits in of the specified window's child table.
+`deleteChild(window, child)`: Deletes the specified child. Child is the index the child sits in of the specified window's child table.
 
 
 `inputHandler()`: A looping function that handles inputs. Requires a keyboard inside the smart glasses. allows you to select and interact with children and windows. When pressing a non selection key while having a child selected, OS event `child_pressed` will fire. it will carry `event, key, selectedWindow, selectedChild` with it.
