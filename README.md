@@ -2,7 +2,7 @@
 This is my repository for my personal window manager for advanced peripherals 0.8's smart glasses overlay module.
 
 # Installation
-To add it to your program, run `wget https://github.com/HambatEverett/window-manager/raw/refs/heads/main/winlib.lua`, and put at the top of your program `require("winlib.lua")`.
+To add it to your program, run `wget https://github.com/HambatEverett/window-manager/raw/refs/heads/main/winlib.lua`, and put at the top of your program `local winlib = require("winlib.lua")`.
 
 # Methods
 this is all outdated and im too lazy to update it
