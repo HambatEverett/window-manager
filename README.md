@@ -5,6 +5,8 @@ This is my repository for my personal window manager for advanced peripherals 0.
 To add it to your program, run `wget https://github.com/HambatEverett/window-manager/raw/refs/heads/main/winlib.lua`, and put at the top of your program `require("winlib.lua")`.
 
 # Methods
+this is all outdated and im too lazy to update it
+
 `update()`: Updates the screen, windows, and children to properly align them with origin windows.
 
 
